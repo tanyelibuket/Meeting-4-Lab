@@ -1,0 +1,385 @@
+openapi: 3.0.0
+info:
+  title: Student Management System API
+  description: RESTful API for managing students and courses
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@university.edu
+
+servers:
+  - url: http://localhost:3001/api
+    description: Development server
+
+paths:
+  /students:
+    get:
+      summary: Get all students
+      tags:
+        - Students
+      responses:
+        '200':
+          description: List of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Student'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    
+    post:
+      summary: Create a new student
+      tags:
+        - Students
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentInput'
+      responses:
+        '201':
+          description: Student created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  
+  /students/{id}:
+    get:
+      summary: Get a student by ID
+      tags:
+        - Students
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: Student details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    
+    put:
+      summary: Update a student
+      tags:
+        - Students
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentInput'
+      responses:
+        '200':
+          description: Student updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    
+    delete:
+      summary: Delete a student
+      tags:
+        - Students
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '204':
+          description: Student deleted successfully
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  
+  /courses:
+    get:
+      summary: Get all courses
+      tags:
+        - Courses
+      responses:
+        '200':
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    
+    post:
+      summary: Create a new course
+      tags:
+        - Courses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '201':
+          description: Course created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  
+  /courses/{id}:
+    get:
+      summary: Get a course by ID
+      tags:
+        - Courses
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: Course details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    
+    put:
+      summary: Update a course
+      tags:
+        - Courses
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '200':
+          description: Course updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    
+    delete:
+      summary: Delete a course
+      tags:
+        - Courses
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '204':
+          description: Course deleted successfully
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Resource ID
+  
+  schemas:
+    Student:
+      type: object
+      properties:
+        id:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+          format: email
+        studentId:
+          type: string
+        enrollmentDate:
+          type: string
+          format: date-time
+        major:
+          type: string
+        gpa:
+          type: number
+          minimum: 0
+          maximum: 4.0
+      required:
+        - id
+        - firstName
+        - lastName
+        - email
+        - studentId
+        - enrollmentDate
+        - major
+    
+    StudentInput:
+      type: object
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+        lastName:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          format: email
+        studentId:
+          type: string
+          minLength: 1
+        enrollmentDate:
+          type: string
+          format: date
+        major:
+          type: string
+          minLength: 1
+        gpa:
+          type: number
+          minimum: 0
+          maximum: 4.0
+      required:
+        - firstName
+        - lastName
+        - email
+        - studentId
+        - enrollmentDate
+        - major
+    
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+        courseCode:
+          type: string
+        courseName:
+          type: string
+        instructor:
+          type: string
+        credits:
+          type: integer
+          minimum: 1
+        semester:
+          type: string
+        capacity:
+          type: integer
+          minimum: 1
+        enrolled:
+          type: integer
+          minimum: 0
+      required:
+        - id
+        - courseCode
+        - courseName
+        - instructor
+        - credits
+        - semester
+        - capacity
+        - enrolled
+    
+    CourseInput:
+      type: object
+      properties:
+        courseCode:
+          type: string
+          minLength: 1
+        courseName:
+          type: string
+          minLength: 1
+        instructor:
+          type: string
+          minLength: 1
+        credits:
+          type: integer
+          minimum: 1
+        semester:
+          type: string
+          minLength: 1
+        capacity:
+          type: integer
+          minimum: 1
+        enrolled:
+          type: integer
+          minimum: 0
+          default: 0
+      required:
+        - courseCode
+        - courseName
+        - instructor
+        - credits
+        - semester
+        - capacity
+    
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        details:
+          type: array
+          items:
+            type: string
+      required:
+        - error
+  
+  responses:
+    BadRequest:
+      description: Bad request - validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
